@@ -11,6 +11,7 @@ var categoryRouter = require('./routes/category');
 var bookRouter = require('./routes/book');
 var borrowRouter = require('./routes/borrow');
 var returnRouter = require('./routes/return');
+const reservationRouter = require('./routes/reservation');
 
 var app = express();
 
@@ -36,6 +37,7 @@ app.use('/api/categories', categoryRouter);
 app.use('/api/book', bookRouter);
 app.use('/api/borrow', borrowRouter);
 app.use('/api/return', returnRouter);
+app.use('/api/reservations', reservationRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
@@ -55,6 +57,9 @@ app.use(function(err, req, res, next) {
 // app.listen(process.env.PORT || 3001);
 app.listen(3000, () => {
     console.log("Server is running on http://localhost:3000");
+    require('./cron/reservation');
   });
+
+
   
 module.exports = app;

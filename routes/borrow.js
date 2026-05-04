@@ -5,6 +5,7 @@ const borrowService = require('../services/borrow');
 const BorrowRecord = require('../models/BorrowRecord');
 const BorrowDetail = require('../models/BorrowDetail');
 const Book = require("../models/Book");
+const Fine = require("../models/Fine");
 
 // 1. Lấy tất cả BorrowRecord
 router.get('/', async (req, res) => {
@@ -39,10 +40,11 @@ router.get("/borrowing", async (req, res) => {
 });
 
 // 2. Lấy BorrowDetail theo BorrowRecord
-router.get('/borrow-details/:id/', async (req, res) => {
+router.get('/borrow-details/:id', async (req, res) => {
    try {
       const borrowId = req.params.id;
 
+      // 1. Lấy BorrowDetail
       const details = await BorrowDetail.find({
          borrow_id: borrowId
       }).populate({
@@ -50,7 +52,28 @@ router.get('/borrow-details/:id/', async (req, res) => {
          select: 'title author image_url'
       });
 
-      res.json(details);
+      // 2. Lấy tất cả detailIds
+      const detailIds = details.map(d => d._id);
+
+      // 3. Lấy Fine
+      const fines = await Fine.find({
+         borrow_details_id: { $in: detailIds }
+      });
+
+      // 4. Map fine vào từng detail
+      const result = details.map(detail => {
+         const fine = fines.find(f =>
+            f.borrow_details_id.toString() === detail._id.toString()
+         );
+
+         return {
+            ...detail.toObject(),
+            fine: fine || null
+         };
+      });
+
+      res.json(result);
+
    } catch (err) {
       res.status(500).json({
          message: err.message

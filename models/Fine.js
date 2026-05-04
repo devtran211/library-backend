@@ -6,11 +6,7 @@ var FineSchema = mongoose.Schema(
          type: mongoose.Schema.Types.ObjectId, 
          ref: 'borrow_details'
       },
-      amount: {
-         type: Number, 
-         required: true,
-         default: 0.0
-      },
+      amount: Number,
       status: Boolean,
       reason: String,
       created_at: {

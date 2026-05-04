@@ -165,3 +165,5 @@ exports.borrowBooks = async ({ keyword, books }) => {
       borrowDetails
    };
 };
+
+module.exports = { generateBorrowCode };

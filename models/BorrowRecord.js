@@ -22,7 +22,7 @@ var BorrowRecordSchema = mongoose.Schema(
       total_quantity: Number,
       status: {
          type: String,
-         enum: ['Borrowing', 'Returned.', 'Insufficient payment (book lost)'],
+         enum: ['Borrowing', 'Returned', 'Insufficient payment (book lost)'],
          default: 'Borrowing'
       },
    }

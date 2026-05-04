@@ -16,7 +16,7 @@ var BorrowDetailSchema = mongoose.Schema(
       },
       book_condition: {
          type: String,
-         enum: ['Trả muộn', 'Hỏng sách', 'Mất sách'],
+         enum: ['Good','Late', 'Damaged', 'Lost'],
          //default: 'Chưa trả'
       }
    }
